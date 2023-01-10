@@ -30,8 +30,11 @@ This only needs to be done once. While in ```post-processing```, run the followi
 ```bash
 /venv/bin/python3.8 -m pip install argparse
 /venv/bin/python3.8 -m pip install pathlib
-
+/venv/bin/python3.8 -m pip install numpy
+/venv/bin/python3.8 -m pip install mpi4py
+/venv/bin/python3.8 -m pip install h5py
 ```
+Some of these modules will already be in place. This list is just for the sake of completeness. 
 
 # 2. Begin an interactive session on Quartz
 
@@ -40,6 +43,5 @@ Vary the number of nodes asked for by modifying the number after the -N flag.
 salloc -N 1 -p pdebug --time=60:00
 ```
 
-
-
 # 4. Process an HDF5 file with srun
+The projection code is able to take both a single file or a directory; however, as these files are quite large, it is advised to only do one at a time. There are a number of flags that can be used, listed below.
